@@ -6,7 +6,6 @@
   "main": "server.js",
   "scripts": {
     "dev": "tsx server.js",
-    "test": "echo \"Error: no test specified\" && exit 1",
     "start": "tsx server.js",
     "build": "prisma generate"
   },
