@@ -1,0 +1,116 @@
+doctype html
+html
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title Quest Manager
+    link(rel="stylesheet" href="/style.css")
+
+  body
+    .container
+
+      header.game-header
+        h1 ⚔ Quest Manager ⚔
+        p.subtitle Quest Managerへようこそ！
+
+      section.player-status
+        .section-title プレイヤーステータス
+
+        .player-info
+          .player-stat
+            span.stat-label LEVEL
+            strong.stat-value= level
+
+          .player-stat
+            span.stat-label XP
+            strong.stat-value #{player.xp} XP
+
+      section.quest-form
+        .section-title クエスト作成
+
+        form(action="/quests" method="post")
+          .form-group
+            label(for="title") クエストタイトル
+            input(
+              type="text"
+              id="title"
+              name="title"
+              placeholder="例：レポートを1つ終わらせる！！"
+              required
+            )
+
+          .form-group
+            label(for="rewardXp") 経験値
+            input(
+              type="number"
+              id="rewardXp"
+              name="rewardXp"
+              min="1"
+              placeholder="達成時に獲得できる経験値を入力してください"
+              required
+            )
+
+          button.create-button(type="submit")
+            | ＋ クエストを作成する
+
+      section.quest-board
+        .section-title クエスト一覧
+
+        if quests.length === 0
+          .empty-message
+            p 📜 クエストはまだありません。
+            p 新しいクエストを作成しましょう！
+
+        else
+          ul.quest-list
+            each quest in quests
+              li.quest-item(
+                class=quest.completed ? "completed" : "active"
+              )
+
+                .quest-main
+                  .quest-icon
+                    if quest.completed
+                      | ✓
+                    else
+                      | ⚔
+
+                  .quest-content
+                    strong.quest-title= quest.title
+                    br
+                    span.quest-reward
+                      | 報酬：#{quest.rewardXp} XP
+
+                .quest-footer
+                  if quest.completed
+                    span.status.completed-status
+                      | ✓ 完了
+                  else
+                    span.status.active-status
+                      | ● 未完了
+
+                  .quest-actions
+                    if !quest.completed
+                      form(
+                        action="/quests/complete"
+                        method="post"
+                      )
+                        input(
+                          type="hidden"
+                          name="id"
+                          value=quest.id
+                        )
+                        button.complete-button(type="submit")
+                          | 完了
+
+                    form(
+                      action="/quests/delete"
+                      method="post"
+                    )
+                      input(
+                        type="hidden"
+                        name="id"
+                        value=quest.id
+                      )
+                      button.delete-button(type="submit")
+                        | 削除

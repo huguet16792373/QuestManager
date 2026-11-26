@@ -1,0 +1,68 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  margin: 0;
+  padding: 40px;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  background: white;
+  padding: 32px;
+  border-radius: 12px;
+}
+
+h1 {
+  margin-top: 0;
+}
+
+.player-status {
+  padding: 16px;
+  margin-bottom: 24px;
+  background: #eeeeee;
+  border-radius: 8px;
+}
+
+.quest-form {
+  margin-bottom: 32px;
+}
+
+.quest-form div {
+  margin-bottom: 12px;
+}
+
+.quest-form label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: bold;
+}
+
+.quest-form input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px;
+}
+
+button {
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.quest-list {
+  list-style: none;
+  padding: 0;
+}
+
+.quest-item {
+  padding: 16px;
+  margin-bottom: 12px;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+}
+
+.quest-actions {
+  margin-top: 8px;
+  display: flex;
+  gap: 8px;
+}
